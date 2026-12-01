@@ -1,11 +1,11 @@
 set -e
 
 # Enable the servo nodes
-ros2 service call /servo_node/start_servo std_srvs/srv/Trigger {}
-ros2 service call /servo_node_gripper/start_servo std_srvs/srv/Trigger {}
+ros2 service call /arm_servo_node/start_servo std_srvs/srv/Trigger {}
+ros2 service call /arm_servo_node_gripper/start_servo std_srvs/srv/Trigger {}
 
 # Change the drift directions, because I can't figure out how to set the 
-ros2 service call /servo_node/change_drift_dimensions moveit_msgs/srv/ChangeDriftDimensions "drift_x_translation: false
+ros2 service call /arm_servo_node/change_drift_dimensions moveit_msgs/srv/ChangeDriftDimensions "drift_x_translation: false
 drift_y_translation: false
 drift_z_translation: false
 drift_x_rotation: false

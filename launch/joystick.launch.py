@@ -27,13 +27,14 @@ def generate_launch_description():
     joy_node = Node(
             package='joy',
             executable='game_controller_node',
+            name="arm_game_controller_node",
             parameters=[joy_params],
-            remappings=[("/joy", "/arm/joy"), ("/joy/set_feedback", "/arm/joy/set_feedback")]
+            remappings=[("/joy", "/arm/base/joy"), ("/joy/set_feedback", "/arm/base/joy/set_feedback")]
          )
     joystick_operator_node = Node(
             package='umrt-arm-joystick-operator',
             executable='umrt-arm-joystick-operator',
-            name = 'joystick_operator_node',
+            name = 'arm_joystick_operator',
             parameters=[joy_params]
             )
 
@@ -65,18 +66,19 @@ def generate_launch_description():
     servo_node = Node(
         package="moveit_servo",
         executable="servo_node_main",
+        name="arm_servo_node",
         parameters=[
             servo_params,
             moveit_config.robot_description,
             moveit_config.robot_description_semantic,
             # moveit_config.robot_description_kinematics,
             moveit_config.joint_limits
-        ],
+        ]
     )
     servo_node_gripper = Node(
         package="moveit_servo",
         executable="servo_node_main",
-        name="servo_node_gripper",
+        name="arm_servo_node_gripper",
         parameters=[
             servo_params_gripper,
             moveit_config.robot_description,
