@@ -64,11 +64,3 @@ joystick_operator_node:
           roll_left: 13
           roll_right: 14
 
-
-gripper_ppm_node:
-  ros__parameters:
-    babbler_prefix: /arm/babbler
-    ppm_prefix: /arm/ppm
-    name: gripper
-    src_addr: 99
-    babbler_servo_id: 1

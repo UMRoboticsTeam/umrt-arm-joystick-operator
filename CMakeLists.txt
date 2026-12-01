@@ -59,10 +59,5 @@ install(
         DIRECTORY launch
         DESTINATION share/${PROJECT_NAME}/
 )
-install(
-        PROGRAMS src/can_ppm_babbler.py
-        DESTINATION lib/${PROJECT_NAME}
-        RENAME can_ppm_babbler
-)
 
 ament_package()
