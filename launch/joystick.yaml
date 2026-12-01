@@ -1,12 +1,12 @@
 arm_game_controller_node:
-  # See documentation https://docs.ros.org/en/humble/p/joy/__README.html#parameters
-  ros__parameters:
-    device_id: 0
-    device_name: ""
-    deadzone: 0.05
-    autorepeat_rate: 20.0
-    sticky_buttons: false
-    coalesce_interval_ms: 1
+    # See documentation https://docs.ros.org/en/humble/p/joy/__README.html#parameters
+    ros__parameters:
+        device_id: 0
+        device_name: ""
+        deadzone: 0.05
+        autorepeat_rate: 20.0
+        sticky_buttons: false
+        coalesce_interval_ms: 1
 
 
 # teleop_node:
@@ -34,33 +34,47 @@ arm_joystick_operator:
     # NOTE: The button numbers for "joy_node" (also supplied by the joy package) seem unpredictable.
     # Documentation for other parameters are in joystick_teleop_node.hpp
     ros__parameters:
-        deadman_button: 9
-        servo_twist_topic: "/servo_node/delta_twist_cmds"
-        gripper_topic: "/ppm/gripper/ch0/command"
-        joy_topic: "/arm/joy"
-        # TODO: Make base_frame_id and wrist_frame_id actually change the strings sent.
         base_frame_id: base_link
         wrist_frame_id: wrist_link
-        slow_button: 10
-        slow_modifier: 0.1
-        axis_x:
-          joystick_axis: 1
-          invert: 1
-        axis_y:
-          joystick_axis: 0
-          invert: 1
-        axis_z:
-          joystick_axis: 3
-          invert: 0
+        servo_twist_topic: "/arm_servo_node/delta_twist_cmds"
+        servo_joint_topic: "/arm_servo_node/delta_joint_cmds"
+        joy_topic: "/arm/base/joy"
+        # TODO: Make base_frame_id and wrist_frame_id actually change the strings sent.
+        global_buttons:
+            deadman_button: 9
+            slow_button: 10
+            slow_modifier: 0.1
+        cartesian_control:
+            axis_x:
+                joystick_axis: 1
+                invert: yes
+            axis_y:
+                joystick_axis: 0
+                invert: yes
+            axis_z:
+                joystick_axis: 3
+                invert: no
+        joint_control:
+            base:
+                joystick_axis: 0
+                invert: yes
+            pitch:
+                joystick_axis: 1
+                invert: yes
+            elbow:
+                joystick_axis: 3
+                invert: no
         gripper:
-          speed: 50.0
-          min: 0.0
-          max: 180.0
-          close_button: 0
-          open_button: 1
+            speed: 50.0
+            min: 0.0
+            max: 180.0
+            close_button: 0
+            open_button: 1
+            servo_twist_topic: "/arm_servo_node/delta_twist_cmds"
+            servo_joint_topic: "/arm_servo_node/delta_joint_cmds"
         wrist_buttons:
-          pitch_up: 11
-          pitch_down: 12
-          roll_left: 13
-          roll_right: 14
+            pitch_up: 11
+            pitch_down: 12
+            roll_left: 13
+            roll_right: 14
 
