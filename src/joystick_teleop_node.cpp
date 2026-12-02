@@ -368,8 +368,12 @@ void JoystickTeleopNode::initializeParameters() {
     RCLCPP_INFO(this->get_logger(), "Parameters initialized!");
 }
 
+// Note: We will define our custom axis 99 to be used in our config files to be:
+// (right trigger value) - (left trigger value)
+// (axis #5) - (axis #4)
 double getAxisValue(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, const size_t axis) {
     // Ensure axis exists, return 0.0 if not. Note axis is size_t so always >= 0
+    if (axis == 99) return (msg->axes.size() > 5) ? msg->axes[5]-msg->axes[4] : 0.0;
     return (msg->axes.size() > axis) ? msg->axes[axis] : 0.0;
 }
 
