@@ -56,14 +56,14 @@ arm_joystick_operator:
                 invert: no
         joint_control:
             base:
-                joystick_axis: 0
+                joystick_axis: 99
                 invert: yes
             pitch:
                 joystick_axis: 1
                 invert: yes
             elbow:
                 joystick_axis: 3
-                invert: no
+                invert: yes
         gripper:
             speed: 50.0
             min: 0.0
