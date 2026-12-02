@@ -60,9 +60,9 @@ public:
 
     JoystickTeleopNode();
 
-    void handleJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
-    void handleCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
-    void handleMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
+    void handleJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale);
+    void handleCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale);
+    void handleMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale);
     void zeroJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
     void zeroCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
     void zeroMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);

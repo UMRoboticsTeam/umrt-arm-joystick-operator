@@ -39,15 +39,14 @@ void JoystickTeleopNode::handleJoy(const sensor_msgs::msg::Joy::ConstSharedPtr& 
     // Since buttons is an array, we need to check that it is longer than the deadman button index first
     if (msg->buttons.size() > this->deadman_button && msg->buttons[this->deadman_button]) {
         // TODO: Handle changing modes here.
-        this->handleJointMode(msg);
-        this->handleCartesianMode(msg);
-        this->handleMacroMode(msg);
+        double scale = getButtonValue(msg, this->slow_button) ? this->slow_modifier : 1.0;
+
+        this->handleJointMode(msg, scale);
+        this->handleCartesianMode(msg, scale);
+        this->handleMacroMode(msg, scale);
         movement_enabled = true;
         // end of function
             
-        // // Check if slow-mode enabled
-        // double multiplier = getButtonValue(msg, this->slow_button) ? this->slow_modifier : 1.0;
-
         // // Construct the message (maybe refactor into a function)
         // auto twist_arm = geometry_msgs::msg::TwistStamped();
         // auto jog = control_msgs::msg::JointJog();
@@ -231,10 +230,80 @@ void JoystickTeleopNode::sendValues2(const control_msgs::msg::JointJog& twist_ar
 
 
 
-void JoystickTeleopNode::handleJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {}
-void JoystickTeleopNode::handleCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {}
-void JoystickTeleopNode::handleMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {}
-void JoystickTeleopNode::zeroJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {}
+void JoystickTeleopNode::handleJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale) {
+    double vel_base_yaw,vel_base_pitch,vel_elbow_pitch,vel_wrist_pitch,vel_wrist_roll;
+    
+    vel_base_yaw = getAxisValue(msg, this->axis_jog_base);
+    if (this->axis_jog_base_invert) vel_base_yaw *= -1;
+    if (abs(vel_base_yaw) < 0.0001) vel_base_yaw = 0;
+
+    vel_base_pitch = getAxisValue(msg, this->axis_jog_pitch);
+    if (this->axis_jog_pitch_invert) vel_base_pitch *= -1;
+    if (abs(vel_base_pitch) < 0.0001) vel_base_pitch = 0;
+
+    vel_elbow_pitch = getAxisValue(msg, this->axis_jog_elbow);
+    if (this->axis_jog_elbow_invert) vel_elbow_pitch *= -1;
+    if (abs(vel_elbow_pitch) < 0.0001) vel_elbow_pitch = 0;
+
+    vel_wrist_pitch = getButtonsAsAxisValue(msg, this->wrist_pitch_down_button, this->wrist_pitch_up_button);
+    vel_wrist_roll = getButtonsAsAxisValue(msg, this->wrist_roll_left_button, this->wrist_roll_right_button);
+
+    // Create message
+    control_msgs::msg::JointJog jog = control_msgs::msg::JointJog();
+    control_msgs::msg::JointJog jog_gripper = control_msgs::msg::JointJog();
+    // Set header
+    jog.header.stamp = this->get_clock()->now();
+    jog.header.frame_id = "base_link";
+    jog_gripper.header.stamp = this->get_clock()->now();
+    jog_gripper.header.frame_id = "base_link";
+    // Add joint names
+    jog.joint_names.push_back("base_yaw");
+    jog.joint_names.push_back("base_pitch");
+    jog.joint_names.push_back("elbow_pitch");
+    jog.joint_names.push_back("wrist_pitch");
+    jog_gripper.joint_names.push_back("wrist_roll");
+    // Add velocities
+    jog.velocities.push_back(vel_base_yaw*scale);
+    jog.velocities.push_back(vel_base_pitch*scale);
+    jog.velocities.push_back(vel_elbow_pitch*scale);
+    jog.velocities.push_back(vel_wrist_pitch*scale);
+    jog_gripper.velocities.push_back(vel_wrist_roll*scale);
+    jog.duration = 0.1;
+    jog_gripper.duration = 0.1;
+    // Publish
+    this->servo_joint_publisher->publish(jog);
+    this->gripper_servo_joint_publisher->publish(jog_gripper);
+}
+
+void JoystickTeleopNode::handleCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale) {}
+void JoystickTeleopNode::handleMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale) {}
+void JoystickTeleopNode::zeroJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {
+    // Create message
+    control_msgs::msg::JointJog jog = control_msgs::msg::JointJog();
+    control_msgs::msg::JointJog jog_gripper = control_msgs::msg::JointJog();
+    // Set header
+    jog.header.stamp = this->get_clock()->now();
+    jog.header.frame_id = "base_link";
+    jog_gripper.header.stamp = this->get_clock()->now();
+    jog_gripper.header.frame_id = "base_link";
+    // Add joint names
+    jog.joint_names.push_back("base_yaw");
+    jog.joint_names.push_back("base_pitch");
+    jog.joint_names.push_back("elbow_pitch");
+    jog.joint_names.push_back("wrist_pitch");
+    jog_gripper.joint_names.push_back("wrist_roll");
+    // Add velocities
+    jog.velocities.push_back(0);
+    jog.velocities.push_back(0);
+    jog.velocities.push_back(0);
+    jog.velocities.push_back(0);
+    jog_gripper.velocities.push_back(0);
+    jog.duration = 0.1;
+    jog_gripper.duration = 0.1;
+    // Publish
+    this->servo_joint_publisher->publish(jog);
+    this->gripper_servo_joint_publisher->publish(jog_gripper);
+}
 void JoystickTeleopNode::zeroCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {}
 void JoystickTeleopNode::zeroMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg) {}
 
