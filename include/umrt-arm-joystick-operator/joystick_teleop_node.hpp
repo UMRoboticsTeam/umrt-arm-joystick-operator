@@ -60,6 +60,11 @@ public:
 
     JoystickTeleopNode();
 
+protected:
+    void initializeParameters();
+
+    void handleJoy(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
+
     void handleJointMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale);
     void handleCartesianMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale);
     void handleMacroMode(const sensor_msgs::msg::Joy::ConstSharedPtr& msg, double scale);
@@ -69,11 +74,6 @@ public:
 
     void sendValues2(const control_msgs::msg::JointJog& twist1, bool allow_zero);
     void sendValues(const geometry_msgs::msg::TwistStamped& twist1, const geometry_msgs::msg::TwistStamped& twist2, const geometry_msgs::msg::TwistStamped& twist_gripper, const std_msgs::msg::Float64MultiArray& gripper_values, bool allow_zero);
-
-protected:
-    void initializeParameters();
-
-    void handleJoy(const sensor_msgs::msg::Joy::ConstSharedPtr& msg);
 
     rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr servo_twist_publisher;
     rclcpp::Publisher<control_msgs::msg::JointJog>::SharedPtr servo_joint_publisher;
