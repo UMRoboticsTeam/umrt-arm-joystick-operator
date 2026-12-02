@@ -34,12 +34,12 @@ arm_joystick_operator:
     # NOTE: The button numbers for "joy_node" (also supplied by the joy package) seem unpredictable.
     # Documentation for other parameters are in joystick_teleop_node.hpp
     ros__parameters:
+        # TODO: Make base_frame_id and wrist_frame_id actually change the strings sent.
         base_frame_id: base_link
         wrist_frame_id: wrist_link
-        servo_twist_topic: "/arm_servo_node/delta_twist_cmds"
-        servo_joint_topic: "/arm_servo_node/delta_joint_cmds"
+        servo_twist_topic: "/arm/base/servo/delta_twist_cmds"
+        servo_joint_topic: "/arm/base/servo/delta_joint_cmds"
         joy_topic: "/arm/base/joy"
-        # TODO: Make base_frame_id and wrist_frame_id actually change the strings sent.
         global_buttons:
             deadman_button: 9
             slow_button: 10
@@ -70,8 +70,8 @@ arm_joystick_operator:
             max: 180.0
             close_button: 0
             open_button: 1
-            servo_twist_topic: "/arm_servo_node/delta_twist_cmds"
-            servo_joint_topic: "/arm_servo_node/delta_joint_cmds"
+            servo_twist_topic: "/arm/base/servo_gripper/delta_twist_cmds"
+            servo_joint_topic: "/arm/base/servo_gripper/delta_joint_cmds"
         wrist_buttons:
             pitch_up: 11
             pitch_down: 12

@@ -73,7 +73,13 @@ def generate_launch_description():
             moveit_config.robot_description_semantic,
             # moveit_config.robot_description_kinematics,
             moveit_config.joint_limits
-        ]
+        ],
+        remappings=[("~/collision_velocity_scale", "/arm/base/servo/collision_velocity_scale"),
+                    ("~/delta_joint_cmds", "/arm/base/servo/delta_joint_cmds"),
+                    ("~/delta_twist_cmds", "/arm/base/servo/delta_twist_cmds"),
+                    ("~/publish_planning_scene", "/arm/base/servo/publish_planning_scene"),
+                    ("~/status", "/arm/base/servo/status")]
+
     )
     servo_node_gripper = Node(
         package="moveit_servo",
@@ -85,7 +91,12 @@ def generate_launch_description():
             moveit_config.robot_description_semantic,
             # moveit_config.robot_description_kinematics,
             moveit_config.joint_limits
-        ],
+        ],        
+        remappings=[("~/collision_velocity_scale", "/arm/base/servo_gripper/collision_velocity_scale"),
+                    ("~/delta_joint_cmds", "/arm/base/servo_gripper/delta_joint_cmds"),
+                    ("~/delta_twist_cmds", "/arm/base/servo_gripper/delta_twist_cmds"),
+                    ("~/publish_planning_scene", "/arm/base/servo_gripper/publish_planning_scene"),
+                    ("~/status", "/arm/base/servo_gripper/status")]
     )
 
 
